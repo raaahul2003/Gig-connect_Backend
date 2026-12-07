@@ -1,11 +1,8 @@
 
 const { GoogleGenAI } = require("@google/genai");
 
-// OpenRouter models
-const PRIMARY_MODEL = "inclusionai/ling-3.2-flash:free";
-const SECONDARY_MODEL = "baidu/ernie-5.5-flash-preview:free";
-
-// Gemini final fallback
+const PRIMARY_MODEL = "openrouter/free";
+const  SECONDARY_MODEL = "inclusionai/ling-3.2-flash:free";
 const GEMINI_MODEL = "gemini-3.8-flash";
 
 let geminiClient;
@@ -74,7 +71,7 @@ const generateWithOpenRouter = async (prompt, model) => {
       console.error(`OpenRouter Error (${model}):`, JSON.stringify(data));
       throw new Error(
         data.error?.message ||
-          `Request failed with status ${response.status}`
+        `Request failed with status ${response.status}`
       );
     }
 
